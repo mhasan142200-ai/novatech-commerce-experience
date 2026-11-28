@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.tidio.co https://*.tidiochat.com; style-src 'self' 'unsafe-inline' https://*.tidiochat.com https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://*.tidiochat.com https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.tidio.co wss://*.tidio.co https://*.tidiochat.com; media-src https://*.tidiochat.com; frame-src https://*.tidio.co https://*.tidiochat.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore NovaTech's B2C e-commerce business model, eight e-commerce capabilities, value chain, competitive strategy, and web infrastructure.">
     <meta name="theme-color" content="#081426">
@@ -69,6 +70,7 @@
             <a href="#value-chain">Value chain</a>
             <a href="#technology">Technology</a>
             <a href="#boundaries">Launch boundaries</a>
+            <a href="#trends">Trends</a>
         </nav>
 
         <section class="strategy-section" id="foundation" aria-labelledby="foundation-title">
@@ -260,7 +262,7 @@
                 </article>
                 <article data-technology-concept="security">
                     <h3>HTTPS &amp; security</h3>
-                    <p>HTTPS protects data in transit. NovaTech further limits risk by collecting no account, address, payment, analytics, or newsletter data.</p>
+                    <p>HTTPS protects data in transit. NovaTech further limits risk by not handling card details or customer accounts. Analytics, when available, loads only after a visitor accepts.</p>
                 </article>
             </div>
         </section>
@@ -288,6 +290,28 @@
                 </table>
             </div>
         </section>
+        <section class="strategy-section" id="trends" aria-labelledby="trends-title">
+            <div class="strategy-heading">
+                <div>
+                    <p class="eyebrow">Emerging trends</p>
+                    <h2 id="trends-title">Where online shopping is heading</h2>
+                </div>
+                <p>These are future ideas and are not part of the current website.</p>
+            </div>
+            <div class="strategy-split">
+                <article class="strategy-panel" data-trend>
+                    <h3>AI shopping assistants</h3>
+                    <p>AI shopping assistants let customers describe what they need in everyday language, then compare products and ask follow-up questions. They can make technical details easier to understand and shorten a long search. Adobe data reported by TechCrunch shows why this matters: AI traffic to U.S. retail sites rose 393% in the first quarter of 2026 compared with a year earlier. In March, those visits converted 42% better than other traffic. These are U.S. results from one company, so they do not predict NovaTech’s sales.</p>
+                    <p>NovaTech could add an assistant that asks about a customer’s device, budget and daily routine. It might suggest our hub to someone who needs HDMI, then explain what to check on their laptop. Answers should use only our approved product details, say when information is missing and offer help from a person. We would ask for consent, collect little data and test answers for mistakes and bias.</p>
+                    <a class="text-link" href="https://techcrunch.com/2026/04/16/ai-traffic-to-us-retailers-rose-393-in-q1-and-its-boosting-their-revenue-too/" target="_blank" rel="noopener noreferrer">Source: TechCrunch, reporting Adobe data</a>
+                </article>
+                <article class="strategy-panel" data-trend>
+                    <h3>Social commerce</h3>
+                    <p>Social commerce lets people discover, discuss and buy products through social media. Product tags, live shopping and creator videos can turn a post into a storefront. This matters because shoppers can see how a product works and ask questions before they visit a store. It can also shorten the path from discovery to purchase. However, businesses depend on each platform’s rules, and paid or misleading posts can damage trust.</p>
+                    <p>Our share links help people discover NovaTech, but they do not support shopping inside an app. After setting up brand accounts, we could turn our power bank and USB-C guides into short videos with tagged products. Each tag would open the matching product, while payment would stay in our secure checkout. Campaign links and analytics, used with consent, would show which posts lead to product views and purchases. We would label paid partnerships, use honest demonstrations and avoid made-up reviews. We would start with one platform and expand only if the results were useful.</p>
+                </article>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -313,6 +337,7 @@
                     <li><a href="strategy.html">Business Strategy</a></li>
                     <li><a href="marketing.html">Marketing &amp; SEO</a></li>
                     <li><a href="about.html">About Us</a></li>
+                    <li><a href="sustainability.html">Our Commitments</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -335,5 +360,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <script src="js/main.js" defer></script>
+    <script src="js/engagement.js" defer></script>
 </body>
 </html>

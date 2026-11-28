@@ -1,0 +1,54 @@
+name: Product review
+description: Share honest feedback on a NovaTech product page or demo listing.
+title: "Review: "
+labels: ["pending-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NovaTech is a student demo, and its products are not sold or shipped. Please review the product listing and shopping experience, and do not claim that you bought or used a product.
+
+        **This is public.** Your GitHub username and review can be seen by anyone. Do not include personal information. Reviews appear on the site after the store owner approves them, whether they are positive or negative.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        - Nova Wireless Earbuds Pro
+        - Ultra-Slim Armor Phone Case
+        - PowerVolt 20K Power Bank
+        - Pulse Smartwatch Elite
+        - SoundWave Mini Speaker
+        - HyperConnect 7-in-1 Hub
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      description: Rate the product listing and shopping experience.
+      options:
+        - 5 - Excellent
+        - 4 - Good
+        - 3 - Okay
+        - 2 - Needs work
+        - 1 - Poor
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Your connection to NovaTech
+      options:
+        - NovaTech project team member
+        - Friend or classmate of the team
+        - Independent visitor
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Review
+      description: What was clear, useful or confusing? Up to 800 characters are shown on the site.
+    validations:
+      required: true

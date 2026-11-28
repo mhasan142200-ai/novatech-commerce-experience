@@ -94,6 +94,7 @@ function saveCart(cart) {
         showToast("Your browser could not save the cart.");
     }
     updateCartBadge();
+    document.dispatchEvent(new CustomEvent("novatech:cart-updated"));
 }
 
 function addToCart(productId) {
@@ -110,6 +111,7 @@ function addToCart(productId) {
     }
 
     saveCart(cart);
+    document.dispatchEvent(new CustomEvent("novatech:item-added", { detail: product.id }));
     showToast(`${product.name} added to your cart.`);
     renderCart();
 }

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.tidio.co https://*.tidiochat.com; style-src 'self' 'unsafe-inline' https://*.tidiochat.com https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://*.tidiochat.com https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.tidio.co wss://*.tidio.co https://*.tidiochat.com; media-src https://*.tidiochat.com; frame-src https://*.tidio.co https://*.tidiochat.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="How NovaTech handles your data: a browser-only cart, PayPal sandbox checkout, no tracking cookies, and a one-click control to clear saved data.">
     <meta name="theme-color" content="#081426">
@@ -55,11 +56,12 @@
                 <h2 id="privacy-control-title">Your privacy control</h2>
                 <p>NovaTech saves your cart, and briefly your last order confirmation, in this browser. Clear them at any time.</p>
                 <button id="clear-site-data" class="btn" type="button">Clear saved cart</button>
+                <button id="analytics-preferences" class="btn btn-secondary" type="button" hidden>Change analytics choice</button>
                 <p id="privacy-status" class="privacy-status" role="status" aria-live="polite"></p>
             </aside>
 
             <article class="policy-article">
-                <p class="last-updated">Last updated: <time datetime="2026-11-01">November 1, 2026</time></p>
+                <p class="last-updated">Last updated: <time datetime="2026-11-28">November 28, 2026</time></p>
 
                 <section class="policy-section" aria-labelledby="policy-1">
                     <h2 id="policy-1">1. About this website</h2>
@@ -78,7 +80,9 @@
 
                 <section class="policy-section" aria-labelledby="policy-4">
                     <h2 id="policy-4">4. Cookies and tracking</h2>
-                    <p>The site does not set advertising cookies, use analytics trackers, or build visitor profiles. It does not load third-party fonts or product images. The only third-party script is PayPal’s checkout SDK, which loads on the checkout page and is governed by PayPal’s privacy statement. Footer share links open X, Facebook, Reddit, or WhatsApp only when you click them.</p>
+                    <p>NovaTech does not use advertising cookies. If Google Analytics is available, it stays off until you choose Accept. It then uses cookies and collects information such as pages viewed, approximate location, device details and shopping actions. A completed sandbox purchase also includes its PayPal order ID, items and totals, but not the buyer’s name or payment details. Your choice is saved in this browser under <code>novatech_analytics_consent</code>. You can change it on this page. Declining stops analytics and removes its cookies from this site in your browser, but does not delete information already sent to Google.</p>
+                    <p>If live chat is available, Tidio loads only after you select “Chat with us.” Tidio may then use cookies and process your messages and technical details. Please do not share payment details or sensitive information in chat.</p>
+                    <p>The Products page loads approved reviews from GitHub, so GitHub receives technical details such as your IP address. If you submit a review, your GitHub username and review are public on GitHub before we approve them for this site. PayPal’s checkout script loads on the checkout page when your cart has items. Share links open other services only when you select them. Each service follows its own privacy policy.</p>
                 </section>
 
                 <section class="policy-section" aria-labelledby="policy-5">
@@ -137,6 +141,7 @@
                     <li><a href="strategy.html">Business Strategy</a></li>
                     <li><a href="marketing.html">Marketing &amp; SEO</a></li>
                     <li><a href="about.html">About Us</a></li>
+                    <li><a href="sustainability.html">Our Commitments</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -159,5 +164,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <script src="js/main.js" defer></script>
+    <script src="js/engagement.js" defer></script>
 </body>
 </html>

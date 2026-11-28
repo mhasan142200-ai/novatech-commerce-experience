@@ -17,7 +17,11 @@
 - **Social media (Assignment 2):** Share links for X, Facebook, Reddit, and WhatsApp in every footer, and a promotion strategy on the Marketing page.
 - **Responsive interface:** Mobile navigation and layouts adapted for smaller screens.
 - **Accessibility:** Semantic HTML, skip-to-content links, visible keyboard focus, form labels, ARIA status messages, and reduced-motion support.
-- **Privacy-first:** No analytics or tracking cookies. Card details are entered only on PayPal. A privacy control clears locally saved cart and order data.
+- **Recommendations (Assignment 3):** Curated suggestions on the home and cart pages that change with the cart.
+- **Reviews (Assignment 3):** Visitors submit a GitHub issue form. Reviews appear after the owner adds the `approved-review` label, and they are displayed as plain text.
+- **Analytics and chat (Assignment 3):** Support for Google Analytics 4 and Tidio. Both stay off until their public IDs are added to `js/engagement.js`. Analytics also needs visitor consent, and chat loads only when a visitor opens it.
+- **Security and sustainability (Assignment 3):** Content Security Policy rules and a commitments page with sourced supplier research.
+- **Privacy-first:** No advertising cookies. Analytics is optional. Card details are entered only on PayPal. Visitors can clear saved cart and order data.
 - **Supporting content:** About, team blog, marketing, privacy, and business/technology strategy pages.
 
 ## Tech Stack
@@ -82,6 +86,8 @@ These checks do **not** replace browser-based functional testing, performance au
 ├── checkout.html          # Order review and PayPal sandbox payment
 ├── order-confirmation.html # Payment confirmation
 ├── marketing.html         # Content plan, social strategy, SEO checklist
+├── sustainability.html    # Commitments and supplier research
+├── js/engagement.js       # Recommendations, reviews, chat and analytics
 ├── images/                # Product images, favicon, social share image
 ├── sitemap.xml, robots.txt
 ├── about.html             # Team and project background

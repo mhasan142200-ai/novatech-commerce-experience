@@ -3,11 +3,11 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const requiredPages = ["index.html", "products.html", "blog.html", "strategy.html", "marketing.html", "about.html", "privacy.html", "cart.html", "checkout.html", "order-confirmation.html"];
+const requiredPages = ["index.html", "products.html", "blog.html", "strategy.html", "marketing.html", "sustainability.html", "about.html", "privacy.html", "cart.html", "checkout.html", "order-confirmation.html"];
 const checkoutPages = ["cart.html", "checkout.html", "order-confirmation.html"];
-const requiredFiles = [...requiredPages, "css/style.css", "js/main.js", "README.md", ".nojekyll", "sitemap.xml", "robots.txt", "images/og-image.png", "images/favicon.svg"];
-// Outbound links are limited to the canonical site and the social share endpoints. Remote src assets stay forbidden.
-const allowedLinkHosts = ["mhasan142200-ai.github.io", "twitter.com", "www.facebook.com", "www.reddit.com", "wa.me"];
+const requiredFiles = [...requiredPages, "css/style.css", "js/main.js", "js/engagement.js", ".github/ISSUE_TEMPLATE/review.yml", "README.md", ".nojekyll", "sitemap.xml", "robots.txt", "images/og-image.png", "images/favicon.svg"];
+// Outbound links are limited to the canonical site, share and review links, and cited sources. Remote src assets stay forbidden.
+const allowedLinkHosts = ["mhasan142200-ai.github.io", "twitter.com", "www.facebook.com", "www.reddit.com", "wa.me", "github.com", "www.ecoenclose.com", "www.cascades.com", "pelacase.com", "techcrunch.com"];
 const errors = [];
 
 const read = relativePath => readFileSync(join(root, relativePath), "utf8");
@@ -45,6 +45,10 @@ for (const page of pages) {
     if (!html.includes('href="strategy.html"')) errors.push(`${page} is missing the Strategy navigation link.`);
     if (!html.includes('href="marketing.html"')) errors.push(`${page} is missing the Marketing navigation link.`);
 
+    if (!html.includes('http-equiv="Content-Security-Policy"')) errors.push(`${page} is missing its Content Security Policy.`);
+    if (!html.includes('src="js/engagement.js"')) errors.push(`${page} is missing the engagement script.`);
+    if (!html.includes('href="sustainability.html"')) errors.push(`${page} is missing the commitments link.`);
+
     // On-page SEO
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1] || "";
     const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1] || "";
@@ -72,6 +76,25 @@ try {
     new Function(script);
 } catch (error) {
     errors.push(`JavaScript syntax error: ${error.message}`);
+}
+
+const engagement = read("js/engagement.js");
+try {
+    new Function(engagement);
+} catch (error) {
+    errors.push(`Engagement script syntax error: ${error.message}`);
+}
+if (/sk_(?:live|test)_|-----BEGIN [A-Z ]*PRIVATE KEY/.test(script + engagement)) errors.push("A secret key must never be added to front-end code.");
+for (const page of ["index.html", "cart.html"]) {
+    if (!read(page).includes('id="recommendations"')) errors.push(`${page} is missing recommendations.`);
+}
+if (!read("products.html").includes('id="reviews-list"')) errors.push("The products page is missing reviews.");
+if ((read("sustainability.html").match(/data-supplier/g) || []).length !== 3) errors.push("Expected 3 researched suppliers.");
+const trendSections = [...read("strategy.html").matchAll(/data-trend>([\s\S]*?)<\/article>/g)];
+if (trendSections.length !== 2) errors.push(`Expected 2 trends, found ${trendSections.length}.`);
+for (const [, content] of trendSections) {
+    const words = [...content.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(match => match[1]).join(" ").split(/\s+/).length;
+    if (words < 135 || words > 165) errors.push(`Each trend should be about 150 words (found ${words}).`);
 }
 
 const productCount = (script.match(/\n\s*id:\s*\d+,/g) || []).length;
