@@ -1,6 +1,6 @@
 // Assignment 3 features: recommendations, reviews, live chat and consent-based analytics.
 // These IDs are public by design. Never put passwords, API secrets or private keys in this file.
-const GA_MEASUREMENT_ID = "";
+const GA_MEASUREMENT_ID = "G-B44EKRZK0V";
 const TIDIO_SCRIPT_URL = "";
 
 const CONSENT_KEY = "novatech_analytics_consent";
