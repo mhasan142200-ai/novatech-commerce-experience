@@ -321,6 +321,8 @@ function renderCheckout() {
 
     loadPayPalSdk().then(paypal => paypal.Buttons({
         style: { layout: "vertical", shape: "rect", label: "pay" },
+        // Replaces any message left over from an earlier payment attempt.
+        onClick: () => setCheckoutStatus("Continue with PayPal or the card form to pay."),
         // Prices are re-read from the catalog when the order is created, not taken from saved cart data.
         createOrder: (data, actions) => {
             orderedCart = getDetailedCart();
