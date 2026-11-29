@@ -19,7 +19,7 @@
 - **Accessibility:** Semantic HTML, skip-to-content links, visible keyboard focus, form labels, ARIA status messages, and reduced-motion support.
 - **Recommendations (Assignment 3):** Curated suggestions on the home and cart pages that change with the cart.
 - **Reviews (Assignment 3):** Visitors submit a GitHub issue form. Reviews appear after the owner adds the `approved-review` label, and they are displayed as plain text.
-- **Analytics and chat (Assignment 3):** Support for Google Analytics 4 and Tidio. Both stay off until their public IDs are added to `js/engagement.js`. Analytics also needs visitor consent, and chat loads only when a visitor opens it.
+- **Analytics and chat (Assignment 3):** Google Analytics 4 and Tidio are connected using the public IDs in `js/engagement.js`. Analytics loads only after a visitor accepts, and chat loads only when a visitor opens it.
 - **Security and sustainability (Assignment 3):** Content Security Policy rules and a commitments page with sourced supplier research.
 - **Privacy-first:** No advertising cookies. Analytics is optional. Card details are entered only on PayPal. Visitors can clear saved cart and order data.
 - **Supporting content:** About, team blog, marketing, privacy, and business/technology strategy pages.
@@ -112,7 +112,7 @@ These checks do **not** replace browser-based functional testing, performance au
 
 This prototype does not have a backend API, authentication, database, or real inventory. PayPal orders are created and captured from the browser, so a production store would move order creation to a server to verify prices. The product catalog is hard-coded, and the validation script checks structure and source content rather than real user journeys.
 
-Potential extensions include automated browser tests, a separate API and database, server-side stock checks, user accounts, and a payment-provider sandbox. These are **future ideas**, not existing features.
+Potential extensions include automated browser tests, a separate API and database, server-side stock checks, and user accounts. These are **future ideas**, not existing features.
 
 ## Contributors & Project Context
 
