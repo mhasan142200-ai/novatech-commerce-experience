@@ -116,7 +116,14 @@ Potential extensions include automated browser tests, a separate API and databas
 
 ## Contributors & Project Context
 
-Assignment 2 team: **Elias Zubaidi** (payments and security), **Awale Hussein** (SEO and catalog), **Hasan Muhammad** (cart, QA and report), and **Omeed Attayi** (content and social media). Team-written articles and project background remain available in the website.
+CP340 E-commerce group project, Wilfrid Laurier University, Fall 2026.
+
+| Member | Assignment 2 | Assignment 3 |
+| --- | --- | --- |
+| **Hasan Muhammad** | Cart, QA and report | Google Analytics 4 and customer reviews |
+| **Omeed Attayi** | Content and social media | Tidio live chat and trend analysis |
+| **Awale Hussein** | SEO and catalog | Product recommendations and sustainability page |
+| **Elias Zubaidi** | Payments and security | Security measures and PayPal checkout |
 
 This repository showcases the implemented storefront and technical choices. Individual contribution boundaries are not documented in the source history, so this README does not claim sole authorship.
 
